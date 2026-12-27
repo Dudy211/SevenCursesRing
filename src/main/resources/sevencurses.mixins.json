@@ -19,7 +19,10 @@
   },
   "mixins": [
     "ApplyBonusCountMixin",
+    "ExperienceOrbMixin",
+    "FoodDataAccessor",
     "ItemStackDurabilityMixin",
+    "MobEffectMixin",
     "PlayerFoodMixin"
   ]
 }

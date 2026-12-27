@@ -57,6 +57,8 @@ public final class ClientBootstrap {
         MinecraftForge.EVENT_BUS.addListener(RingTooltipRenderer::onPre);
         // 时刻钟的自绘 tooltip（钟面 + 符文）
         MinecraftForge.EVENT_BUS.addListener(ClockTooltipRenderer::onPre);
+        // 时刻钟 41 哑声：脚步 / 交互音效响度 −5%
+        MinecraftForge.EVENT_BUS.addListener(ClockClientEvents::onPlaySound);
 
         // 把"七咒之戒"的 curioTick 回调接到 CurseManager
         ClientRingHooks.install();
@@ -99,6 +101,8 @@ public final class ClientBootstrap {
             spikeFrame();
         }
         CurseHudOverlay.markTick();
+        // 时刻钟的客户端分符（28/29 gamma、55 重身下落）
+        ClockClientEvents.tick();
     }
 
     private static final java.util.Random FPS_RND = new java.util.Random();
