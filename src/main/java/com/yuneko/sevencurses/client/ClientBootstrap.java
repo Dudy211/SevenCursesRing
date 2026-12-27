@@ -55,6 +55,8 @@ public final class ClientBootstrap {
         MinecraftForge.EVENT_BUS.addListener(ClientBootstrap::onRenderStage);
         // 七咒之戒的自绘 tooltip（原版 tooltip 是 List<Component>，没法让字转）
         MinecraftForge.EVENT_BUS.addListener(RingTooltipRenderer::onPre);
+        // 时刻钟的自绘 tooltip（钟面 + 符文）
+        MinecraftForge.EVENT_BUS.addListener(ClockTooltipRenderer::onPre);
 
         // 把"七咒之戒"的 curioTick 回调接到 CurseManager
         ClientRingHooks.install();

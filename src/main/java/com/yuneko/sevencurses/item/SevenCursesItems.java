@@ -27,11 +27,25 @@ public final class SevenCursesItems {
                             .rarity(Rarity.EPIC)
                             .stacksTo(1)));
 
+    /** 时刻钟 —— 时间符文的诅咒饰品（tooltip 自绘钟面）。 */
+    public static final RegistryObject<ClockCurseItem> CLOCK_CURSE =
+            ITEMS.register("clock_curse", () -> new ClockCurseItem(new Item.Properties()
+                    .rarity(Rarity.EPIC).stacksTo(1)));
+
+    /** 非洲立方 —— 把脸黑变成可佩戴的持续诅咒。 */
+    public static final RegistryObject<BadLuckCubeItem> BAD_LUCK_CUBE =
+            ITEMS.register("bad_luck_cube", () -> new BadLuckCubeItem(new Item.Properties()
+                    .rarity(Rarity.EPIC).stacksTo(1)));
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("seven_curses",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.sevencurses"))
                     .icon(() -> new ItemStack(SEVEN_CURSES_RING.get()))
-                    .displayItems((params, output) -> output.accept(SEVEN_CURSES_RING.get()))
+                    .displayItems((params, output) -> {
+                        output.accept(SEVEN_CURSES_RING.get());
+                        output.accept(CLOCK_CURSE.get());
+                        output.accept(BAD_LUCK_CUBE.get());
+                    })
                     .build());
 
     private SevenCursesItems() {

@@ -42,9 +42,17 @@ public class SevenCursesMod {
     }
 
     private static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> CuriosApi.registerCurio(
-                SevenCursesItems.SEVEN_CURSES_RING.get(),
-                SevenCursesItems.SEVEN_CURSES_RING.get()));
+        event.enqueueWork(() -> {
+            CuriosApi.registerCurio(
+                    SevenCursesItems.SEVEN_CURSES_RING.get(),
+                    SevenCursesItems.SEVEN_CURSES_RING.get());
+            CuriosApi.registerCurio(
+                    SevenCursesItems.CLOCK_CURSE.get(),
+                    SevenCursesItems.CLOCK_CURSE.get());
+            CuriosApi.registerCurio(
+                    SevenCursesItems.BAD_LUCK_CUBE.get(),
+                    SevenCursesItems.BAD_LUCK_CUBE.get());
+        });
     }
 
     /**

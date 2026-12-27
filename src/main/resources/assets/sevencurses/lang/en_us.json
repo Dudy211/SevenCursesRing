@@ -82,5 +82,17 @@
   "boon.sevencurses.xp.short": "higher resolution, less XP",
   "boon.sevencurses.humility.short": "higher level, weaker boons",
   "sevencurses.boon.header": "Seven Boons (weaker machine, stronger boon):",
-  "itemGroup.sevencurses": "Seven Curses Ring"
+  "itemGroup.sevencurses": "Seven Curses Ring",
+  "sevencurses.clock.hint": "Shift: hours / Alt: minutes | Preview",
+  "curios.identifier.clock": "Clock",
+  "item.sevencurses.clock_curse": "Curse Clock",
+  "item.sevencurses.clock_curse.desc": "A clock that cuts time into wounds.",
+  "item.sevencurses.clock_curse.effect": "The hour hand marks major curses; the minute hand marks minor curses.",
+  "item.sevencurses.clock_curse.slot": "Can be placed in the clock slot",
+  "item.sevencurses.clock_curse.pending": "Curse effects are dormant; this build is for appearance testing.",
+  "item.sevencurses.bad_luck_cube": "Bad Luck Cube",
+  "item.sevencurses.bad_luck_cube.desc": "It has six faces. Every face points down.",
+  "item.sevencurses.bad_luck_cube.effect": "Loot fails, crits fade, hooks slip, and the last point of durability always knows your name.",
+  "item.sevencurses.bad_luck_cube.slot": "Can be placed in the bad luck slot",
+  "curios.identifier.badluck": "Bad Luck"
 }

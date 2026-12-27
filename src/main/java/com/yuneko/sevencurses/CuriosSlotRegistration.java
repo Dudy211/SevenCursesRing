@@ -44,7 +44,23 @@ public final class CuriosSlotRegistration {
 
         InterModComms.sendTo("curios", SlotTypeMessage.REGISTER_TYPE, () -> message);
 
-        SevenCursesMod.LOG.info("[SevenCurses] 已通过 IMC 发送 ring 槽位注册（size=1）。");
+        // 时刻钟独占钟槽
+        SlotTypeMessage clock = new SlotTypeMessage.Builder("clock")
+                .size(1)
+                .icon(new ResourceLocation("curios", "slot/empty_ring_slot"))
+                .priority(150)
+                .build();
+        InterModComms.sendTo("curios", SlotTypeMessage.REGISTER_TYPE, () -> clock);
+
+        // 非洲立方独占厄运槽
+        SlotTypeMessage badLuck = new SlotTypeMessage.Builder("badluck")
+                .size(1)
+                .icon(new ResourceLocation("curios", "slot/empty_charm_slot"))
+                .priority(130)
+                .build();
+        InterModComms.sendTo("curios", SlotTypeMessage.REGISTER_TYPE, () -> badLuck);
+
+        SevenCursesMod.LOG.info("[SevenCurses] 已通过 IMC 发送 ring(1) + clock(1) + badluck(1) 槽位注册。");
     }
 
     /** 备用：给别的槽位也能用（保留 Invariant 便于调试）。 */

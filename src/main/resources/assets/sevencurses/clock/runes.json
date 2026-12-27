@@ -1,0 +1,510 @@
+[
+  [
+    {
+      "glyph": "刃",
+      "name": "钝刃",
+      "text": "近战伤害 −20%",
+      "compat": false
+    },
+    {
+      "glyph": "弓",
+      "name": "折弓",
+      "text": "远程投射物伤害 −20%",
+      "compat": false
+    },
+    {
+      "glyph": "法",
+      "name": "失法",
+      "text": "魔法伤害 −20%",
+      "compat": false
+    },
+    {
+      "glyph": "仆",
+      "name": "离心",
+      "text": "仆从造成的伤害 −25%",
+      "compat": false
+    },
+    {
+      "glyph": "甲",
+      "name": "朽甲",
+      "text": "护甲值 −20%",
+      "compat": false
+    },
+    {
+      "glyph": "盾",
+      "name": "裂盾",
+      "text": "格挡效率 −20%",
+      "compat": false
+    },
+    {
+      "glyph": "血",
+      "name": "薄血",
+      "text": "最大生命值 −15%",
+      "compat": false
+    },
+    {
+      "glyph": "疗",
+      "name": "拒疗",
+      "text": "受到的治疗量 −25%",
+      "compat": false
+    },
+    {
+      "glyph": "步",
+      "name": "沉步",
+      "text": "移动速度 −15%",
+      "compat": false
+    },
+    {
+      "glyph": "跃",
+      "name": "折跃",
+      "text": "跳跃高度 −20%",
+      "compat": false
+    },
+    {
+      "glyph": "掘",
+      "name": "钝掘",
+      "text": "挖掘速度 −25%",
+      "compat": false
+    },
+    {
+      "glyph": "息",
+      "name": "短息",
+      "text": "水下氧气消耗速度 +40%",
+      "compat": false
+    },
+    {
+      "glyph": "昼",
+      "name": "正午",
+      "text": "魔法伤害 −10%；移动速度 −10%；仆从伤害 −15%",
+      "compat": false
+    },
+    {
+      "glyph": "饿",
+      "name": "饥时",
+      "text": "饥饿消耗 +30%",
+      "compat": false
+    },
+    {
+      "glyph": "焰",
+      "name": "灼身",
+      "text": "受到的火焰伤害 +25%",
+      "compat": false
+    },
+    {
+      "glyph": "霜",
+      "name": "侵霜",
+      "text": "受到的冰冻伤害 +25%",
+      "compat": false
+    },
+    {
+      "glyph": "雷",
+      "name": "引雷",
+      "text": "受到的雷电伤害 +25%",
+      "compat": false
+    },
+    {
+      "glyph": "毒",
+      "name": "浸毒",
+      "text": "受到的中毒伤害 +25%",
+      "compat": false
+    },
+    {
+      "glyph": "坠",
+      "name": "失足",
+      "text": "受到的摔落伤害 +30%",
+      "compat": false
+    },
+    {
+      "glyph": "溺",
+      "name": "沉溺",
+      "text": "受到的溺水伤害 +30%",
+      "compat": false
+    },
+    {
+      "glyph": "蚀",
+      "name": "腐蚀",
+      "text": "受到的凋零伤害 +25%",
+      "compat": false
+    },
+    {
+      "glyph": "咒",
+      "name": "咒伤",
+      "text": "受到的魔法伤害 +20%",
+      "compat": false
+    },
+    {
+      "glyph": "兽",
+      "name": "兽惧",
+      "text": "受到的非玩家生物近战伤害 +20%",
+      "compat": false
+    },
+    {
+      "glyph": "魂",
+      "name": "失魂",
+      "text": "获得的经验值 −25%",
+      "compat": false
+    }
+  ],
+  [
+    {
+      "glyph": "剑",
+      "name": "剑钝",
+      "text": "剑类近战伤害 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "斧",
+      "name": "斧钝",
+      "text": "斧类近战伤害 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "弩",
+      "name": "弩弱",
+      "text": "弩发射的投射物伤害 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "矢",
+      "name": "箭弱",
+      "text": "箭类投射物伤害 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "投",
+      "name": "投弱",
+      "text": "投掷物伤害 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "炸",
+      "name": "炸弱",
+      "text": "爆炸伤害 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "术",
+      "name": "术衰",
+      "text": "魔法伤害 −3%",
+      "compat": false
+    },
+    {
+      "glyph": "火",
+      "name": "火衰",
+      "text": "造成的火焰伤害 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "冰",
+      "name": "冰衰",
+      "text": "造成的冰冻伤害 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "电",
+      "name": "雷衰",
+      "text": "造成的雷电伤害 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "瘴",
+      "name": "毒衰",
+      "text": "造成的中毒伤害 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "役",
+      "name": "役衰",
+      "text": "仆从造成的伤害 −4%",
+      "compat": false
+    },
+    {
+      "glyph": "铠",
+      "name": "铠薄",
+      "text": "护甲值 −4%",
+      "compat": false
+    },
+    {
+      "glyph": "韧",
+      "name": "韧弱",
+      "text": "护甲韧性 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "抗",
+      "name": "难抗",
+      "text": "击退抗性 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "伤",
+      "name": "易伤",
+      "text": "受到的全部伤害 +3%",
+      "compat": false
+    },
+    {
+      "glyph": "心",
+      "name": "心危",
+      "text": "生命低于一半时，受到的伤害 +5%",
+      "compat": false
+    },
+    {
+      "glyph": "愈",
+      "name": "愈迟",
+      "text": "受到的治疗量 −4%",
+      "compat": false
+    },
+    {
+      "glyph": "药",
+      "name": "药淡",
+      "text": "治疗药水的即时治疗量 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "食",
+      "name": "食薄",
+      "text": "食物直接提供的治疗量 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "耐",
+      "name": "耐衰",
+      "text": "冲刺耐力消耗 +5%",
+      "compat": false
+    },
+    {
+      "glyph": "冲",
+      "name": "冲缓",
+      "text": "冲刺速度 −4%",
+      "compat": false
+    },
+    {
+      "glyph": "潜",
+      "name": "潜缓",
+      "text": "潜行速度 −4%",
+      "compat": false
+    },
+    {
+      "glyph": "游",
+      "name": "游缓",
+      "text": "游泳速度 −4%",
+      "compat": false
+    },
+    {
+      "glyph": "攀",
+      "name": "攀缓",
+      "text": "攀爬速度 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "骑",
+      "name": "骑迟",
+      "text": "坐骑移动速度 −4%",
+      "compat": false
+    },
+    {
+      "glyph": "跌",
+      "name": "跌痛",
+      "text": "摔落伤害 +5%",
+      "compat": false
+    },
+    {
+      "glyph": "窒",
+      "name": "窒息",
+      "text": "水下氧气消耗速度 +5%",
+      "compat": false
+    },
+    {
+      "glyph": "暗",
+      "name": "暗侵",
+      "text": "黑暗中的可视距离 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "光",
+      "name": "光弱",
+      "text": "发光效果半径 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "佑",
+      "name": "失佑",
+      "text": "保护类附魔效果 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "经",
+      "name": "经薄",
+      "text": "获得经验值 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "修",
+      "name": "修损",
+      "text": "修补附魔修复效率 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "亡",
+      "name": "亡惧",
+      "text": "对亡灵伤害 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "灵",
+      "name": "灵弱",
+      "text": "对非亡灵生物伤害 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "水",
+      "name": "水阻",
+      "text": "水中挖掘速度 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "岩",
+      "name": "岩阻",
+      "text": "石质方块挖掘速度 −4%",
+      "compat": false
+    },
+    {
+      "glyph": "采",
+      "name": "采迟",
+      "text": "采集矿石时挖掘速度 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "磨",
+      "name": "磨损",
+      "text": "工具耐久消耗 +5%",
+      "compat": false
+    },
+    {
+      "glyph": "迟",
+      "name": "迟咒",
+      "text": "攻击冷却恢复速度 −4%",
+      "compat": false
+    },
+    {
+      "glyph": "盲",
+      "name": "盲行",
+      "text": "远处目标的命中判定不利 −3%",
+      "compat": false
+    },
+    {
+      "glyph": "哑",
+      "name": "哑声",
+      "text": "脚步与交互声音半径 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "震",
+      "name": "震退",
+      "text": "造成的击退 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "误",
+      "name": "误射",
+      "text": "投射物散布 +5%",
+      "compat": false
+    },
+    {
+      "glyph": "缺",
+      "name": "缺口",
+      "text": "护甲破损时受到的伤害 +5%",
+      "compat": false
+    },
+    {
+      "glyph": "衰",
+      "name": "衰弱",
+      "text": "药水效果持续时间 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "封",
+      "name": "封脉",
+      "text": "生命恢复状态效果 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "锁",
+      "name": "锁步",
+      "text": "受到减速效果时额外 −3% 移速",
+      "compat": false
+    },
+    {
+      "glyph": "困",
+      "name": "困兽",
+      "text": "被近战命中后的短暂缓速 +0.1 秒",
+      "compat": false
+    },
+    {
+      "glyph": "渴",
+      "name": "渴行",
+      "text": "饥饿值不满时移动速度 −3%",
+      "compat": false
+    },
+    {
+      "glyph": "耗",
+      "name": "耗食",
+      "text": "饥饿消耗 +5%",
+      "compat": false
+    },
+    {
+      "glyph": "眠",
+      "name": "眠浅",
+      "text": "床跳过的夜晚恢复量 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "冻",
+      "name": "冻缓",
+      "text": "冰面移动速度 −4%",
+      "compat": false
+    },
+    {
+      "glyph": "烬",
+      "name": "烬伤",
+      "text": "着火后额外持续 +0.2 秒",
+      "compat": false
+    },
+    {
+      "glyph": "回",
+      "name": "回迟",
+      "text": "生命恢复开始前延迟 +0.1 秒",
+      "compat": false
+    },
+    {
+      "glyph": "重",
+      "name": "重身",
+      "text": "跳跃后下落速度 +3%",
+      "compat": false
+    },
+    {
+      "glyph": "空",
+      "name": "空腹",
+      "text": "食物饱和度 −5%",
+      "compat": false
+    },
+    {
+      "glyph": "罚",
+      "name": "罚落",
+      "text": "进入危险方块受到的伤害 +3%",
+      "compat": false
+    },
+    {
+      "glyph": "裂",
+      "name": "裂甲",
+      "text": "护甲耐久消耗 +5%",
+      "compat": false
+    },
+    {
+      "glyph": "痕",
+      "name": "血痕",
+      "text": "受伤后的无敌时间 −3%",
+      "compat": false
+    }
+  ]
+]
