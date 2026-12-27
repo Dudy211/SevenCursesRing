@@ -1,6 +1,7 @@
 package com.yuneko.sevencurses.mixin;
 
 import com.yuneko.sevencurses.badluck.CubeHooks;
+import com.yuneko.sevencurses.clock.ClockCurseEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
@@ -13,6 +14,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class ItemStackDurabilityMixin {
     @ModifyVariable(method="hurt", at=@At("HEAD"), argsOnly=true, ordinal=0)
     private int sevencurses$badLuckDurability(int amount, int ignored, RandomSource random, ServerPlayer player) {
-        return CubeHooks.adjustDurability((ItemStack)(Object)this, amount, random, player);
+        ItemStack stack = (ItemStack)(Object)this;
+        int a = CubeHooks.adjustDurability(stack, amount, random, player);
+        return ClockCurseEvents.adjustDurability(stack, a, player);
     }
 }
