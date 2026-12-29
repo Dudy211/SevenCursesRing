@@ -59,6 +59,8 @@ public final class ClientBootstrap {
         MinecraftForge.EVENT_BUS.addListener(ClockTooltipRenderer::onPre);
         // 时刻钟 41 哑声：脚步 / 交互音效响度 −5%
         MinecraftForge.EVENT_BUS.addListener(ClockClientEvents::onPlaySound);
+        // 非洲立方：旋转立方体 + 面向标签（Shift 列全部）
+        MinecraftForge.EVENT_BUS.addListener(BadLuckCubeTooltipRenderer::onPre);
 
         // 把"七咒之戒"的 curioTick 回调接到 CurseManager
         ClientRingHooks.install();
