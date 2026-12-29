@@ -31,8 +31,9 @@ public final class BadLuckCubeTooltipRenderer {
             {-1, -1, 1,  2, 0, 0,  0, 0, -2,  0, -1, 0,  16, 32},   // 5 漏 bottom
     };
 
-    private static final double CUBE_SCALE = 26.0D;
-    private static final double PITCH = 0.44D;
+    private static final double CUBE_SCALE = 23.0D;
+    private static final double Y_STRETCH = 1.16D;
+    private static final double PERSPECTIVE = 8.0D;
 
     private BadLuckCubeTooltipRenderer() {
     }
@@ -57,7 +58,7 @@ public final class BadLuckCubeTooltipRenderer {
             H = 30 + CubeFaces.FACES.length * 12 + 18;
         } else {
             W = 208;
-            H = 180;
+            H = 200;
         }
 
         float scale = Math.min(1f, Math.min((event.getScreenWidth() - 8f) / W, (event.getScreenHeight() - 8f) / H));
@@ -93,10 +94,13 @@ public final class BadLuckCubeTooltipRenderer {
 
     private static void drawCubeMode(GuiGraphics g, Font font, int W, String hint) {
         int cx = W / 2;
-        int cy = 78;
+        int cy = 84;
         long t = System.currentTimeMillis();
-        double yaw = (t % 26000L) / 26000.0D * Math.PI * 2.0D;
-        double cp = Math.cos(PITCH), sp = Math.sin(PITCH);
+        double theta = (t % 26000L) / 26000.0D * Math.PI * 2.0D;
+        // 绕 Y 匀速转 + 俯仰缓慢摆动（负角度时会翻到下面 → 底面也能看到）
+        double yaw = theta;
+        double pitch = 0.60D * Math.sin(theta);
+        double cp = Math.cos(pitch), sp = Math.sin(pitch);
         double cyw = Math.cos(yaw), syw = Math.sin(yaw);
 
         int[] order = new int[6];
@@ -145,7 +149,7 @@ public final class BadLuckCubeTooltipRenderer {
                     (float) dvx, (float) dvy, 0f, 0f,
                     0f, 0f, 1f, 0f,
                     0f, 0f, 0f, 1f}));
-            float br = (float) (0.62D + 0.38D * nz[i]);
+            float br = (float) (0.70D + 0.30D * nz[i]);
             RenderSystem.setShaderColor(br, br, br, 1f);
             g.blit(TEX, 0, 0, (int) f[12], (int) f[13], 16, 16, 64, 48);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
@@ -154,14 +158,14 @@ public final class BadLuckCubeTooltipRenderer {
 
         if (best >= 0) {
             CubeFaces.Face face = CubeFaces.FACES[best];
-            centered(g, font, Component.translatable(face.nameKey()).getString(), W / 2f, 120,
+            centered(g, font, Component.translatable(face.nameKey()).getString(), W / 2f, 142,
                     0xFF000000 | face.color(), 1.15f);
             CubeFaces.Curse[] cs = face.curses();
             for (int i = 0; i < cs.length; i++) {
-                centered(g, font, "· " + curseLine(cs[i]), W / 2f, 134 + i * 11, 0xFFCEC2B3, 0.95f);
+                centered(g, font, "· " + curseLine(cs[i]), W / 2f, 156 + i * 11, 0xFFCEC2B3, 0.95f);
             }
         }
-        centered(g, font, hint, W / 2f, 160, 0xFFB2A498, 0.85f);
+        centered(g, font, hint, W / 2f, 181, 0xFFB2A498, 0.85f);
     }
 
     /* ---------------- Shift：罗列全部诅咒 ---------------- */
@@ -212,7 +216,9 @@ public final class BadLuckCubeTooltipRenderer {
     private static double[] project(double x, double y, double z, int cx, int cy,
                                     double cyw, double syw, double cp, double sp) {
         double[] r = rot(x, y, z, cyw, syw, cp, sp);
-        return new double[]{cx + r[0] * CUBE_SCALE, cy - r[1] * CUBE_SCALE, r[2]};
+        double persp = PERSPECTIVE / (PERSPECTIVE - r[2]);
+        return new double[]{cx + r[0] * CUBE_SCALE * persp,
+                cy - r[1] * CUBE_SCALE * persp * Y_STRETCH, r[2]};
     }
 
     private static void centered(GuiGraphics g, Font f, String s, float x, float y, int color, float scale) {
