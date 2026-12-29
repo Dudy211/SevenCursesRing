@@ -35,6 +35,10 @@ public final class BadLuckCubeTooltipRenderer {
     private static final double Y_STRETCH = 1.16D;
     private static final double PERSPECTIVE = 8.0D;
 
+    /** 标签闪烁用：上一次最朝外的面 + 切换时刻。 */
+    private static int lastBest = -1;
+    private static long lastBestAt = 0L;
+
     private BadLuckCubeTooltipRenderer() {
     }
 
@@ -133,6 +137,30 @@ public final class BadLuckCubeTooltipRenderer {
                 }
             }
         }
+        // ---- 厄运气场：脉动光环 + 两条缠绕的暗紫飘带（都画在立方体后面）----
+        long now = t;
+        double pulse = 0.5D + 0.5D * Math.sin(now / 700.0D);
+        for (int ring = 0; ring < 2; ring++) {
+            int r = (int) (34 + ring * 12 + pulse * 3);
+            int alpha = (int) ((ring == 0 ? 0.16D : 0.08D) * (0.6D + 0.4D * pulse) * 255);
+            int col = (alpha << 24) | 0x5A2E6B;
+            for (int dy = -r; dy <= r; dy += 3) {
+                int half = r - Math.abs(dy);
+                g.fill(cx - half, cy + dy, cx + half, cy + dy + 3, col);
+            }
+        }
+        for (int band = 0; band < 2; band++) {
+            for (int j = 0; j < 26; j++) {
+                double u = j / 26.0D;
+                double ang = now * 0.0009D * (band == 0 ? 1 : -1) + band * Math.PI + u * Math.PI * 2.2D;
+                double rx = 44 + 4 * Math.sin(u * 6.5D + now * 0.0017D);
+                double ry = 26 + 3 * Math.cos(u * 5.0D + now * 0.0013D);
+                int px = (int) (cx + Math.cos(ang) * rx);
+                int py = (int) (cy + Math.sin(ang) * ry - 8);
+                int a = (int) (Math.sin(Math.PI * u) * 150);
+                g.fill(px, py, px + 2, py + 2, (a << 24) | 0x9B6BD4);
+            }
+        }
         var pose = g.pose();
         for (int k = 0; k < visible; k++) {
             int i = order[k];
@@ -149,17 +177,33 @@ public final class BadLuckCubeTooltipRenderer {
                     (float) dvx, (float) dvy, 0f, 0f,
                     0f, 0f, 1f, 0f,
                     0f, 0f, 0f, 1f}));
-            float br = (float) (0.70D + 0.30D * nz[i]);
+            float br = (float) ((0.70D + 0.30D * nz[i]) * (0.90D + 0.10D * Math.sin(now * 0.011D)));
             RenderSystem.setShaderColor(br, br, br, 1f);
             g.blit(TEX, 0, 0, (int) f[12], (int) f[13], 16, 16, 64, 48);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
             pose.popPose();
         }
 
+        // ---- 立方体前面：缓缓上升的厄运烟点 ----
+        for (int i = 0; i < 7; i++) {
+            long per = 3200 + i * 430L;
+            double ph = ((now + i * 733L) % per) / (double) per;
+            int mx = (int) (cx + Math.sin(i * 1.7D + now * 0.0011D) * 30 + (i - 3) * 4);
+            int my = (int) (cy + 42 - ph * 78);
+            int a = (int) ((1.0D - ph) * (1.0D - ph) * 190);
+            int sz = 2 + (int) (ph * 2);
+            g.fill(mx, my, mx + sz, my + sz, (a << 24) | 0xB98BE0);
+        }
+
         if (best >= 0) {
+            if (best != lastBest) {
+                lastBest = best;
+                lastBestAt = now;
+            }
+            boolean flash = now - lastBestAt < 500L;
             CubeFaces.Face face = CubeFaces.FACES[best];
             centered(g, font, Component.translatable(face.nameKey()).getString(), W / 2f, 142,
-                    0xFF000000 | face.color(), 1.15f);
+                    0xFF000000 | face.color(), flash ? 1.32f : 1.15f);
             CubeFaces.Curse[] cs = face.curses();
             for (int i = 0; i < cs.length; i++) {
                 centered(g, font, "· " + curseLine(cs[i]), W / 2f, 156 + i * 11, 0xFFCEC2B3, 0.95f);
